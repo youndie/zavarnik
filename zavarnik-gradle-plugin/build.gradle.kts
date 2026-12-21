@@ -6,6 +6,9 @@ plugins {
     `java-gradle-plugin`
     alias(libs.plugins.sborkaJvm)
     alias(libs.plugins.sborkaLint)
+    // Mutation testing (kaputt, through sborka): nothing is instrumented until `mutationTest` is
+    // named; then the lines changed since origin/main are. docs/README.md, «Mutation testing».
+    alias(libs.plugins.sborkaMutation)
     alias(libs.plugins.sborkaPublish)
     // The Gradle Plugin Portal: what `id("io.github.youndie.zavarnik") version "…"` resolves from
     // with no repository declared. Applied here, not by the conventions, because the metadata below
