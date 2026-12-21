@@ -2,6 +2,9 @@ plugins {
     alias(wip.plugins.kotlinJvm)
     alias(libs.plugins.sborkaJvm)
     alias(libs.plugins.sborkaLint)
+    // Mutation testing (kaputt, through sborka): nothing is instrumented until `mutationTest` is
+    // named; then the lines changed since origin/main are. docs/README.md, «Mutation testing».
+    alias(libs.plugins.sborkaMutation)
 }
 
 // The runner is what trains and verifies a cache; the Gradle tasks are wrappers over it. It has
