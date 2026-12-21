@@ -48,6 +48,16 @@ make check
 `.github/workflows/check.yaml`; первый прогон скачивает её в `.docs-bootstrap/`. `make fix`
 перегенерирует индекс бэклога и дописывает недостающие строки карты покрытия.
 
+## Мутационное тестирование
+
+`zavarnik-runner` и `zavarnik-gradle-plugin` подключают конвенцию sborka `io.github.youndie.sborka.mutation`. Она приносит [kaputt](https://github.com/youndie/kaputt) с версией, которую держит sborka. Пока `mutationTest` не назван, ничего не инструментируется. Когда назван, мутируются строки, изменённые с `origin/main`, и каждый мутант гоняет только тесты, которые до него доходят:
+
+```bash
+./gradlew :zavarnik-runner:mutationTest
+```
+
+Функциональные тесты плагина идут в TestKit-демоне, kaputt их не видит (youndie/kaputt#13). У плагина считаются только юнит-тесты. Первый прогон — [B-41](backlog/B-41-mutation-survivors.md).
+
 ## Карта покрытия
 
 Список ниже **проверяется** по файлам на диске: документ, которого здесь нет, или строка без
